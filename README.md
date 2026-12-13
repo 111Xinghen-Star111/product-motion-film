@@ -1,34 +1,41 @@
-# Product Motion Film · 产品动效短片
+# Product Motion Film · 通用视频制作 Skill
 
-一个面向 Codex 的中文视频制作 Skill。用一件能在画面里持续追踪的物品，串起产品特写、界面交互和实际结果。
+一个面向不同 AI Agent 的通用视频制作 Skill，专长是产品动效短片。可以让 Agent 拆解参考视频、设计分镜、编排镜头与声音，也可以在具备渲染工具的环境中制作成片，逐镜对照并改进。
 
 [让 Agent 安装](#让-agent-安装) · [查看 Skill](skills/product-motion-film/SKILL.md) · [镜头与动效规范](skills/product-motion-film/references/style.md) · [制作与验收指南](skills/product-motion-film/references/workbench.md)
 
 ## 让 Agent 安装
 
-在目标项目中打开 Codex，把下面整段复制给 Agent。安装范围仅限当前项目。
+在目标项目中，把下面整段发给你使用的 AI Agent。
 
 ```text
-请帮我在当前项目安装 Codex Skill「product-motion-film」v1.0.0，并验证安装结果。
-从下面的 GitHub Release 下载 ZIP 文件，核对 SHA-256，不一致就停止。
-https://github.com/111Xinghen-Star111/product-motion-film/releases/download/v1.0.0/product-motion-film.zip
-SHA-256  648c436bd3036da894e428cd0a3edec27321dc3755071c4e50741e332e650b66
+请帮我在当前项目安装通用视频制作 Skill「product-motion-film」v1.0.1。
+先确认当前 Agent 支持的项目级 Skill 安装方式和目录。不要更改全局设置。
+从下面的地址下载 ZIP 并核对 SHA-256，校验不通过就停止。
+https://github.com/111Xinghen-Star111/product-motion-film/releases/download/v1.0.1/product-motion-film.zip
+SHA-256  d1f8838501716e57b689bdaf2a60ec20775282221b2b604a755771ecc06adeaf
 
-把包内的 product-motion-film 文件夹完整放到项目根目录的 .agents/skills/ 下。
+将包内的 product-motion-film 文件夹完整安装到适合当前项目的位置。
 若已有同名目录，内容相同就复用，有差异先问我，不要覆盖。
-核对安装目录与压缩包内的文件，确认入口为 .agents/skills/product-motion-film/SKILL.md。
-告诉我实际安装路径、验证结果，以及如何在新会话中调用这个 Skill。
+如果当前环境没有项目级安装机制，就把它保存为项目内的参考资料，
+告诉我如何通过 SKILL.md 使用它，并说明它不会自动加载。
+
+核对所有文件，分别说明文件是否完整、当前 Agent 能否识别此 Skill。
+最后告诉我实际路径和一句适合当前 Agent 的调用示例。
 ```
 
-安装后，在同一项目的新会话里试一句话。
+### 试用
 
-> 用 $product-motion-film 为一款音乐应用设计 15 秒的产品短片，先给我分镜和节拍表。
+> 请用 product-motion-film 为一款音乐应用设计 15 秒的产品短片，先给我分镜和节拍表。
+
+如果 Agent 能读取项目文件，但没有自动发现 Skill，可以直接让它读取解压目录中的 `product-motion-film/SKILL.md`，再描述你想做的视频。分析、运行脚本和渲染分别取决于当前环境提供的工具。
 
 <details>
 <summary>手动安装或导入 AI Hub</summary>
 
-- **AI Hub**　下载 [v1.0.0 安装包](https://github.com/111Xinghen-Star111/product-motion-film/releases/download/v1.0.0/product-motion-film.zip)，在 Skill 市场选择本地 ZIP 导入。收录后可按需安装到目标客户端。
-- **Codex**　解压安装包，将完整的 `product-motion-film` 文件夹放进项目的 `.agents/skills/` 下。确认存在 `.agents/skills/product-motion-film/SKILL.md`，在新会话中调用。
+- **手动安装**　下载 [v1.0.1 安装包](https://github.com/111Xinghen-Star111/product-motion-film/releases/download/v1.0.1/product-motion-film.zip)，解压后将完整的 `product-motion-film` 文件夹放入当前 Agent 支持的项目级技能目录。入口文件为 `product-motion-film/SKILL.md`。
+- **AI Hub**　在 Skill 市场导入上面的 ZIP，按需安装到目标客户端。
+- **目录说明**　`references/` 存放指南与样例，`scripts/` 提供可选工具，`agents/openai.yaml` 是可选界面配置。核心流程写在 `SKILL.md` 中。
 
 </details>
 
@@ -40,7 +47,7 @@ SHA-256  648c436bd3036da894e428cd0a3edec27321dc3755071c4e50741e332e650b66
 
 ## 试一个新主题
 
-> 使用 $product-motion-film，为一款自动排版工具制作 30 秒中文产品短片。用户把横版封面改为竖版时，标题末字被裁掉了。用裁切框引导视线，重排后回到原机位，让观众看清文字完整落在安全区内。先做分镜，再渲染初版，逐镜对照改进后交付 1080p60 成片和可编辑工程。
+> 使用 product-motion-film，为一款自动排版工具制作 30 秒中文产品短片。用户把横版封面改为竖版时，标题末字被裁掉了。用裁切框引导视线，重排后回到原机位，让观众看清文字完整落在安全区内。先做分镜，再渲染初版，逐镜对照改进后交付 1080p60 成片和可编辑工程。
 
 可以单独要求参考片拆解、动效规范或分镜。制作成片时，需要在运行环境中提供合适的渲染工具、字体和有权使用的素材。
 
