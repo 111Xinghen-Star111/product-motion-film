@@ -1,0 +1,4 @@
+interface:
+  display_name: "产品动效短片"
+  short_description: "用立体物件、界面与节拍串起产品故事，完成分镜、渲染和逐镜对照"
+  default_prompt: "用 $product-motion-film 把我的产品需求拍成一条中文动效短片，先拆解参考，再以一个可验证的场景串起全片，实际渲染并对照改进。"
