@@ -2,18 +2,41 @@
 
 一个面向 Codex 的中文视频制作 Skill。用一件能在画面里持续追踪的物品，串起产品特写、界面交互和实际结果。
 
-[下载 v1.0.0 安装包](https://github.com/111Xinghen-Star111/product-motion-film/releases/download/v1.0.0/product-motion-film.zip) · [查看 Skill](skills/product-motion-film/SKILL.md) · [镜头与动效规范](skills/product-motion-film/references/style.md) · [制作与验收指南](skills/product-motion-film/references/workbench.md)
+[让 Agent 安装](#让-agent-安装) · [查看 Skill](skills/product-motion-film/SKILL.md) · [镜头与动效规范](skills/product-motion-film/references/style.md) · [制作与验收指南](skills/product-motion-film/references/workbench.md)
+
+## 让 Agent 安装
+
+在目标项目中打开 Codex，把下面整段复制给 Agent。安装范围仅限当前项目。
+
+```text
+请帮我在当前项目安装 Codex Skill「product-motion-film」v1.0.0，并验证安装结果。
+从下面的 GitHub Release 下载 ZIP 文件，核对 SHA-256，不一致就停止。
+https://github.com/111Xinghen-Star111/product-motion-film/releases/download/v1.0.0/product-motion-film.zip
+SHA-256  648c436bd3036da894e428cd0a3edec27321dc3755071c4e50741e332e650b66
+
+把包内的 product-motion-film 文件夹完整放到项目根目录的 .agents/skills/ 下。
+若已有同名目录，内容相同就复用，有差异先问我，不要覆盖。
+核对安装目录与压缩包内的文件，确认入口为 .agents/skills/product-motion-film/SKILL.md。
+告诉我实际安装路径、验证结果，以及如何在新会话中调用这个 Skill。
+```
+
+安装后，在同一项目的新会话里试一句话。
+
+> 用 $product-motion-film 为一款音乐应用设计 15 秒的产品短片，先给我分镜和节拍表。
+
+<details>
+<summary>手动安装或导入 AI Hub</summary>
+
+- **AI Hub**　下载 [v1.0.0 安装包](https://github.com/111Xinghen-Star111/product-motion-film/releases/download/v1.0.0/product-motion-film.zip)，在 Skill 市场选择本地 ZIP 导入。收录后可按需安装到目标客户端。
+- **Codex**　解压安装包，将完整的 `product-motion-film` 文件夹放进项目的 `.agents/skills/` 下。确认存在 `.agents/skills/product-motion-film/SKILL.md`，在新会话中调用。
+
+</details>
 
 ## 同一个问题，两种画面
 
 左边的 Pulse 用波形表现松开琴键后声音仍在持续。右边的 Afterglow 用翻页计数器表现限额 30 人却放进第 31 人。修复后，两支短片都回到相同机位，让观众直接比较结果。
 
 <img src="skills/product-motion-film/references/frames.jpg" width="760" alt="Pulse 与 Afterglow 六组画面对照，依次为开场、请求、异常、复验、成果与穿越转场">
-
-## 安装
-
-- **AI Hub**　下载 [Release ZIP](https://github.com/111Xinghen-Star111/product-motion-film/releases/tag/v1.0.0)，在 Skill 市场选择本地 ZIP 导入。收录后可按需安装到目标客户端。
-- **Codex**　解压安装包，将完整的 `product-motion-film` 文件夹放进项目的 `.agents/skills/` 下。确认存在 `.agents/skills/product-motion-film/SKILL.md`，在新会话中调用。
 
 ## 试一个新主题
 
